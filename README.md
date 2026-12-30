@@ -1,4 +1,8 @@
-# CleanSlate
+<p align="center">
+  <img src="cleanslate-icon-preview.png" alt="CleanSlate icon" width="96">
+</p>
+
+<h1 align="center">CleanSlate</h1>
 
 Windows desktop utility that resets local machine identifiers and clears common traces on demand. Built in C# with WPF and WPF-UI (`4.0.3`), targeting `net10.0-windows`. Runs as a single self-contained executable with admin elevation via manifest.
 
