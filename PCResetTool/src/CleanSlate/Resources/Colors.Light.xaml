@@ -1,0 +1,37 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Structural tokens: black/white/gray, carry almost all of the UI. -->
+    <Color x:Key="ColorBackgroundColor">#FAFAFA</Color>
+    <SolidColorBrush x:Key="ColorBackground" Color="{StaticResource ColorBackgroundColor}" />
+
+    <Color x:Key="ColorSurfaceColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="ColorSurface" Color="{StaticResource ColorSurfaceColor}" />
+
+    <Color x:Key="ColorSurfaceElevatedColor">#F2F2F2</Color>
+    <SolidColorBrush x:Key="ColorSurfaceElevated" Color="{StaticResource ColorSurfaceElevatedColor}" />
+
+    <Color x:Key="ColorBorderColor">#E0E0E0</Color>
+    <SolidColorBrush x:Key="ColorBorder" Color="{StaticResource ColorBorderColor}" />
+
+    <Color x:Key="ColorForegroundColor">#000000</Color>
+    <SolidColorBrush x:Key="ColorForeground" Color="{StaticResource ColorForegroundColor}" />
+
+    <Color x:Key="ColorForegroundMutedColor">#5C5C5C</Color>
+    <SolidColorBrush x:Key="ColorForegroundMuted" Color="{StaticResource ColorForegroundMutedColor}" />
+
+    <!-- Accent tokens: subtext/status meaning only, never large fills or primary text.
+         Deepened so they stay legible on the near-white background. -->
+    <Color x:Key="ColorAccentSuccessColor">#1A7F37</Color>
+    <SolidColorBrush x:Key="ColorAccentSuccess" Color="{StaticResource ColorAccentSuccessColor}" />
+
+    <Color x:Key="ColorAccentWarningColor">#9A6700</Color>
+    <SolidColorBrush x:Key="ColorAccentWarning" Color="{StaticResource ColorAccentWarningColor}" />
+
+    <Color x:Key="ColorAccentDangerColor">#CF222E</Color>
+    <SolidColorBrush x:Key="ColorAccentDanger" Color="{StaticResource ColorAccentDangerColor}" />
+
+    <Color x:Key="ColorAccentInfoColor">#0969DA</Color>
+    <SolidColorBrush x:Key="ColorAccentInfo" Color="{StaticResource ColorAccentInfoColor}" />
+
+</ResourceDictionary>

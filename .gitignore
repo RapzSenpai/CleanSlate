@@ -1,0 +1,17 @@
+# Build results
+bin/
+obj/
+dist/
+out/
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vscode/
+.idea/
+
+# Logs and local artifacts
+*.log

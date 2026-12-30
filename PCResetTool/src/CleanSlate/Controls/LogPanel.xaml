@@ -1,0 +1,40 @@
+<UserControl x:Class="CleanSlate.Controls.LogPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="{DynamicResource FontMono}">
+    <Border Background="{DynamicResource ColorSurface}"
+            BorderBrush="{DynamicResource ColorBorder}"
+            BorderThickness="1"
+            CornerRadius="8">
+        <ScrollViewer x:Name="LogScroll"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Padding="12,10">
+            <ItemsControl x:Name="EntriesList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Grid Margin="0,1">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="52" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0"
+                                       Text="{Binding Prefix}"
+                                       Foreground="{Binding PrefixBrush}"
+                                       FontSize="{DynamicResource FontSizeMuted}"
+                                       FontWeight="Bold"
+                                       VerticalAlignment="Top" />
+                            <TextBlock Grid.Column="1"
+                                       Text="{Binding Text}"
+                                       Foreground="{Binding TextBrush}"
+                                       FontSize="{DynamicResource FontSizeMuted}"
+                                       FontWeight="{Binding FontWeight}"
+                                       TextWrapping="Wrap"
+                                       VerticalAlignment="Top" />
+                        </Grid>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Border>
+</UserControl>
