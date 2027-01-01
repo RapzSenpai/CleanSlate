@@ -35,5 +35,4 @@ dotnet publish PCResetTool/src/CleanSlate/CleanSlate.csproj -c Release -o PCRese
 ## Layout
 
 - `PCResetTool/src/CleanSlate/`: WPF app (`Actions/`, `Core/`, `Controls/`, `Logging/`, `Resources/`)
-- `pc-reset-tool-plan/`: design notes and phase docs (start at `pc-reset-tool-plan/README.md`)
 - `cleanslate.ico`: app icon
