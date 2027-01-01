@@ -14,6 +14,10 @@ This is a personal tool for your own Windows machine. It only touches user-mode 
 
 Includes a Dry Run mode, a checklist, a log panel, and light/dark themes. Some changes need a restart or adapter toggle to apply, and the UI flags those after a run.
 
+## Download
+
+Grab the latest `CleanSlate.exe` from [Releases](https://github.com/RapzSenpai/CleanSlate/releases/latest). It is a single self-contained `win-x64` executable and requires no .NET runtime installed. Double-click to run; Windows will show a UAC prompt for administrator access.
+
 ## Build
 
 Requires the .NET 10 SDK on Windows.
