@@ -1,4 +1,5 @@
 using System.ComponentModel;
+using System.Diagnostics;
 using System.Windows;
 using CleanSlate.Actions;
 using CleanSlate.Controls;
@@ -13,6 +14,7 @@ public partial class MainWindow : FluentWindow
     private readonly List<ActionChecklistItem> _items = new();
     private readonly RestartRequirementTracker _restartTracker = new();
     private bool _isRunning;
+    private bool _restartPending;
 
     public MainWindow()
     {
@@ -85,8 +87,13 @@ public partial class MainWindow : FluentWindow
     {
         bool anySelected = _items.Any(item => item.IsChecked);
 
-        DryRunButton.IsEnabled = !_isRunning && anySelected;
-        ExecuteButton.IsEnabled = !_isRunning && anySelected;
+        DryRunButton.Visibility = _restartPending ? Visibility.Collapsed : Visibility.Visible;
+        ExecuteButton.Visibility = _restartPending ? Visibility.Collapsed : Visibility.Visible;
+        RestartNowButton.Visibility = _restartPending ? Visibility.Visible : Visibility.Collapsed;
+
+        DryRunButton.IsEnabled = !_isRunning && anySelected && !_restartPending;
+        ExecuteButton.IsEnabled = !_isRunning && anySelected && !_restartPending;
+        RestartNowButton.IsEnabled = !_isRunning && _restartPending;
         SelectAllButton.IsEnabled = !_isRunning;
         SelectNoneButton.IsEnabled = !_isRunning;
         ThemeButton.IsEnabled = !_isRunning;
@@ -94,8 +101,15 @@ public partial class MainWindow : FluentWindow
 
         if (!_isRunning)
         {
-            int selectedCount = _items.Count(item => item.IsChecked);
-            StatusText.Text = selectedCount == 0 ? "Ready" : $"{selectedCount} selected";
+            if (_restartPending)
+            {
+                StatusText.Text = "Restart required";
+            }
+            else
+            {
+                int selectedCount = _items.Count(item => item.IsChecked);
+                StatusText.Text = selectedCount == 0 ? "Ready" : $"{selectedCount} selected";
+            }
         }
     }
 
@@ -230,17 +244,51 @@ public partial class MainWindow : FluentWindow
         }
     }
 
+    private void RestartNowButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (_isRunning || !_restartPending) return;
+
+        var choice = System.Windows.MessageBox.Show(
+            this,
+            "Restart Windows now to apply changes? Save any open work first.",
+            "Restart Windows",
+            System.Windows.MessageBoxButton.YesNo,
+            MessageBoxImage.Warning,
+            System.Windows.MessageBoxResult.No);
+
+        if (choice != System.Windows.MessageBoxResult.Yes) return;
+
+        try
+        {
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = "shutdown.exe",
+                Arguments = "/r /t 0",
+                UseShellExecute = false,
+                CreateNoWindow = true,
+            });
+        }
+        catch (Exception ex)
+        {
+            LogOutput.AppendError($"Failed to restart Windows: {ex.Message}");
+        }
+    }
+
     private void UpdateRestartBanner()
     {
         if (_restartTracker.AnyRestartRequired)
         {
+            _restartPending = true;
             RestartBannerText.Text = "Restart required to apply: " + string.Join(", ", _restartTracker.ActionNames);
             RestartBanner.Visibility = Visibility.Visible;
         }
         else
         {
+            _restartPending = false;
             RestartBannerText.Text = string.Empty;
             RestartBanner.Visibility = Visibility.Collapsed;
         }
+
+        UpdateButtonStates();
     }
 }

@@ -143,6 +143,12 @@
                                Appearance="Primary"
                                MinWidth="120"
                                Click="ExecuteButton_Click" />
+                    <ui:Button x:Name="RestartNowButton"
+                               Content="Restart now"
+                               Appearance="Primary"
+                               MinWidth="130"
+                               Visibility="Collapsed"
+                               Click="RestartNowButton_Click" />
                 </StackPanel>
             </Grid>
         </StackPanel>
